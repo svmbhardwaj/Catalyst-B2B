@@ -1,586 +1,215 @@
-# Catalyst B2B
+# Accredian Enterprise — Landing Page Clone
 
 <p align="center">
-  <strong>Production-ready enterprise B2B landing platform built with Next.js.</strong><br/>
-  Designed for scalable lead generation, modern marketing workflows, and maintainable full-stack architecture.
+  <strong>A responsive, component-driven recreation of the Accredian Enterprise landing page, built with Next.js.</strong><br/>
+  Submitted for the Full Stack Developer Intern assignment.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Next.js-15-black?logo=next.js" />
   <img src="https://img.shields.io/badge/TypeScript-Strict-blue?logo=typescript" />
   <img src="https://img.shields.io/badge/TailwindCSS-4-38BDF8?logo=tailwindcss" />
-  <img src="https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb" />
-  <img src="https://img.shields.io/badge/Validation-Zod-3E67B1" />
+  <img src="https://img.shields.io/badge/Deployed-Vercel-black?logo=vercel" />
   <img src="https://img.shields.io/badge/License-MIT-green" />
 </p>
 
+**Live Demo:** [https://catalyst-b2-b.vercel.app/](#) &nbsp;•&nbsp; **Repo:** [https://github.com/svmbhardwaj/Catalyst-B2B.git](#)
+
 ---
 
-# Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
-- [Objectives](#objectives)
-- [Core Features](#core-features)
-- [Technology Stack](#technology-stack)
-- [Architecture](#architecture)
-- [Repository Structure](#repository-structure)
-- [Data Flow](#data-flow)
+- [Reference & Scope](#reference--scope)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Environment Variables](#environment-variables)
 - [Available Scripts](#available-scripts)
-- [API Overview](#api-overview)
-- [Validation Strategy](#validation-strategy)
-- [Deployment](#deployment)
-- [Testing](#testing)
-- [Security](#security)
+- [Lead Capture (Bonus)](#lead-capture-bonus)
+- [Approach](#approach)
+- [Responsive Design Notes](#responsive-design-notes)
 - [AI Usage Transparency](#ai-usage-transparency)
-- [Scalability Roadmap](#scalability-roadmap)
-- [Engineering Principles](#engineering-principles)
-- [Contributing](#contributing)
-- [Maintenance](#maintenance)
+- [What I'd Improve With More Time](#what-id-improve-with-more-time)
+- [Deployment](#deployment)
 - [License](#license)
 
 ---
 
-# Overview
+## Overview
 
-**Catalyst B2B** is a production-ready enterprise landing platform built with **Next.js App Router**.
+This project is a **partial clone** of [Accredian Enterprise](https://enterprise.accredian.com/), built as part of a Full Stack Developer Intern assignment. The goal was not pixel-perfect replication, but to demonstrate:
 
-Unlike traditional marketing landing pages, the project is architected as a scalable application capable of supporting long-term business growth, lead generation, authentication workflows, content pages, and enterprise integrations.
+- Clean component architecture in Next.js (App Router)
+- Responsive, mobile-first UI implementation
+- Reusable, composable sections rather than one large page file
+- A working (mock or real) API integration for lead capture
+- Judgment in deciding what to build, what to simplify, and what to skip in a 48-hour window
 
-The architecture emphasizes:
+## Reference & Scope
 
-- Scalable component composition
-- Strict separation of concerns
-- Reusable UI primitives
-- Schema-first validation
-- Predictable request handling
-- Production-grade maintainability
+**Reference site:** https://enterprise.accredian.com/
 
-Rather than optimizing only for rapid development, Catalyst B2B is designed to remain maintainable as both the engineering team and feature set grow.
+**In scope (built):**
+- Navigation bar with responsive mobile menu
+- Hero section
+- Key landing sections (e.g. offerings/programs, value propositions, testimonials/logos, CTA band — *update this list to match what you actually built*)
+- Footer with site links
+- Smooth in-page navigation (anchor links / scroll behavior)
+- Lead capture form wired to a Next.js API route
 
----
+**Explicitly out of scope:**
+- Full authentication system
+- Database-backed content management
+- Every sub-page of the original site (blog, docs, resources, etc.)
+- Pixel-perfect visual parity — structure and clarity were prioritized over exact spacing/asset matching, per the assignment notes
 
-# Objectives
+> ⚠️ Edit the two lists above to precisely reflect the sections you implemented before submitting — accuracy here matters more than length.
 
-The architecture is guided by several engineering goals:
-
-- Deliver excellent first-load performance through Server Components and optimized rendering.
-- Maintain strict type safety across client and server.
-- Keep business logic isolated from presentation.
-- Validate every request before persistence.
-- Support long-term feature growth without architectural rewrites.
-- Keep deployment deterministic across local, preview, and production environments.
-- Encourage modular development through reusable components and shared utilities.
-
----
-
-# Core Features
-
-### Enterprise Landing Experience
-
-- Responsive landing pages
-- Modular marketing sections
-- Reusable UI components
-- SEO-friendly architecture
-- Mobile-first design
-
-### Lead Generation
-
-- Demo request forms
-- Contact forms
-- Newsletter subscription
-- Lead capture pipeline
-
-### Authentication
-
-- Registration
-- Login
-- Logout
-- Forgot Password
-- Reset Password
-- User session endpoints
-
-### Content
-
-- Blog routing
-- Documentation pages
-- Resource center
-- Pricing
-- Terms & Conditions
-- Privacy Policy
-- Security pages
-
-### Backend
-
-- REST API routes
-- MongoDB persistence
-- Shared validation
-- Health monitoring endpoint
-
----
-
-# Technology Stack
+## Tech Stack
 
 | Technology | Purpose |
 |------------|---------|
-| **Next.js (App Router)** | Server Components, routing, rendering |
-| **TypeScript** | End-to-end type safety |
-| **Tailwind CSS** | Utility-first styling |
-| **MongoDB** | Data persistence |
-| **Mongoose** | ODM & schema management |
-| **Zod** | Runtime validation |
-| **React Hook Form** | Form state management |
-| **ESLint** | Code quality |
+| **Next.js (App Router)** | Routing, layouts, rendering |
+| **TypeScript** | Type safety across components |
+| **Tailwind CSS** | Styling and responsive layout |
+| **React Hook Form + Zod** *(if used)* | Lead form state + validation |
+| **Next.js API Routes** | Mock/real backend for form submission |
+| **Vercel** | Deployment |
 
----
+*(Trim or adjust this table to match your actual `package.json` — don't list libraries you didn't end up using.)*
 
-# Architecture
-
-The application follows a layered architecture where each layer owns a single responsibility.
-
-```text
-Browser
-      │
-      ▼
-Client Components
-      │
-      ▼
-Custom Hooks
-      │
-      ▼
-API Routes
-      │
-      ▼
-Zod Validation
-      │
-      ▼
-Business Logic
-      │
-      ▼
-Mongoose Models
-      │
-      ▼
-MongoDB
-```
-
-### UI Layer
-
-Responsible for:
-
-- Rendering
-- User interaction
-- Accessibility
-- Responsive layouts
-
-Contains no business or persistence logic.
-
-### Hooks Layer
-
-Responsible for:
-
-- Form orchestration
-- Reusable state management
-- API communication
-- Client-side behavior
-
-### API Layer
-
-Responsible for:
-
-- Request handling
-- Authentication
-- Validation
-- Business orchestration
-- Response formatting
-
-### Validation Layer
-
-Incoming payloads are validated before any business logic executes.
-
-Validation occurs across:
-
-- Client
-- Server
-- Database
-
-### Persistence Layer
-
-MongoDB and Mongoose handle:
-
-- Lead storage
-- User records
-- Schema enforcement
-- Future scalability
-
----
-
-# Repository Structure
+## Project Structure
 
 ```text
 src/
-│
 ├── app/
 │   ├── api/
-│   │   ├── auth/
-│   │   ├── blog/
-│   │   ├── contact/
-│   │   ├── demo/
-│   │   ├── health/
-│   │   ├── lead/
-│   │   └── newsletter/
-│   │
-│   ├── auth/
-│   ├── blog/
-│   ├── contact/
-│   ├── demo/
-│   ├── docs/
-│   ├── integrations/
-│   ├── pricing/
-│   ├── privacy/
-│   ├── resources/
-│   ├── security/
-│   ├── success/
-│   ├── terms/
-│   └── watch/
+│   │   └── lead/            # API route handling form submissions
+│   ├── layout.tsx
+│   └── page.tsx              # Composes all landing sections
 │
 ├── components/
 │   ├── layout/
+│   │   ├── Navbar.tsx
+│   │   └── Footer.tsx
 │   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── Offerings.tsx
+│   │   ├── Testimonials.tsx
+│   │   └── CTABand.tsx
 │   └── ui/
+│       ├── Button.tsx
+│       ├── Card.tsx
+│       └── LeadForm.tsx
 │
-├── constants/
-├── hooks/
-├── lib/
-├── models/
-├── types/
-└── validators/
+├── lib/                       # Helpers (form submission, constants)
+└── types/                     # Shared TypeScript types
 ```
 
-The repository intentionally separates presentation, state management, validation, persistence, and infrastructure to maximize maintainability and scalability.
+Each landing page section is its own component under `components/sections`, composed together in `app/page.tsx`. This keeps the page itself readable and makes individual sections easy to review, test, or reorder.
 
----
+## Getting Started
 
-# Data Flow
-
-A standard lead submission follows this pipeline:
-
-```text
-User
-   │
-   ▼
-React Hook Form
-   │
-   ▼
-Client Validation
-   │
-   ▼
-Next.js API Route
-   │
-   ▼
-Zod Validation
-   │
-   ▼
-Business Logic
-   │
-   ▼
-MongoDB
-   │
-   ▼
-JSON Response
-   │
-   ▼
-Updated UI
-```
-
-Validation exists at multiple boundaries to maximize reliability and data integrity.
-
----
-
-# Getting Started
-
-## Prerequisites
-
+### Prerequisites
 - Node.js 20+
 - npm 10+
-- MongoDB Atlas (or local MongoDB)
 
-## Clone the Repository
-
-```bash
-git clone https://github.com/<your-org>/catalyst-b2b.git
-
-cd catalyst-b2b
-```
-
-## Install Dependencies
+### Setup
 
 ```bash
+git clone https://github.com/<your-username>/accredian-enterprise-clone.git
+cd accredian-enterprise-clone
 npm install
 ```
 
-## Configure Environment
-
-Create a `.env.local` file:
-
-```env
-MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/database
-
-JWT_SECRET=replace-with-a-secure-secret
-
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-
-NEXT_PUBLIC_APP_NAME=Catalyst B2B
-
-NODE_ENV=development
-```
-
-## Run the Development Server
+Create a `.env.local` file (see [Environment Variables](#environment-variables)), then:
 
 ```bash
 npm run dev
 ```
 
-Open:
+Visit `http://localhost:3000`.
 
-```
-http://localhost:3000
-```
-
----
-
-# Environment Variables
+## Environment Variables
 
 | Variable | Required | Description |
 |-----------|----------|-------------|
-| `MONGODB_URI` | ✅ | MongoDB connection string |
-| `JWT_SECRET` | ✅ | Authentication signing secret |
-| `NEXT_PUBLIC_SITE_URL` | ✅ | Canonical application URL |
-| `NEXT_PUBLIC_APP_NAME` | Optional | Public application name |
-| `NODE_ENV` | Managed | Runtime environment |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical URL, used for metadata |
+| `LEAD_API_ENDPOINT` | Only if using an external form backend | Where lead submissions are forwarded |
 
-**Production Recommendations**
+If the lead form only logs to a local API route (no external service), this section can be simplified to note that no environment variables are required to run the project.
 
-- Use MongoDB Atlas.
-- Generate a strong JWT secret.
-- Store secrets only in deployment environments.
-- Never commit sensitive credentials.
-
----
-
-# Available Scripts
+## Available Scripts
 
 | Command | Description |
 |----------|-------------|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Start the production server |
+| `npm run dev` | Start local development server |
+| `npm run build` | Production build |
+| `npm start` | Run the production build |
 | `npm run lint` | Run ESLint |
 
----
+## Lead Capture (Bonus)
 
-# API Overview
+A lead capture form (name, email, company, message — *adjust to your fields*) is included as the bonus requirement. On submit:
 
-## Utility Routes
+1. Client-side validation runs via React Hook Form + Zod (or plain controlled inputs, if that's what you used).
+2. The form posts to `/api/lead`, a Next.js API route.
+3. The route currently **[logs the submission / stores it in-memory / writes to a mock JSON store — pick the accurate one]**. It's structured so swapping in a real database or CRM webhook later is a small, contained change.
 
-| Method | Route | Description |
-|---------|-------|-------------|
-| GET | `/api/health` | Health check endpoint |
+## Approach
 
-## Lead Capture
+Given the 48-hour scope, the priority order was:
 
-| Method | Route |
-|---------|-------|
-| POST | `/api/contact` |
-| POST | `/api/demo` |
-| POST | `/api/lead` |
-| POST | `/api/newsletter` |
+1. **Structure first** — get the section layout and navigation right before polishing visuals.
+2. **Component reusability** — build `Button`, `Card`, and layout primitives once, reuse across sections, rather than one-off styled blocks per section.
+3. **Responsiveness** — mobile-first Tailwind classes, tested at common breakpoints (mobile, tablet, desktop) rather than only the default desktop viewport.
+4. **Lead form last** — treated as the bonus it is, added once the core landing page was stable.
 
-## Authentication
+Design fidelity to the reference site was treated as a guide, not a spec — per the assignment notes, clarity and structure were prioritized over exact visual matching.
 
-| Method | Route |
-|---------|-------|
-| POST | `/api/auth/register` |
-| POST | `/api/auth/login` |
-| POST | `/api/auth/logout` |
-| GET | `/api/auth/me` |
-| POST | `/api/auth/forgot-password` |
-| POST | `/api/auth/reset-password` |
+## Responsive Design Notes
 
----
+- Layout uses Tailwind's responsive utilities (`sm:`, `md:`, `lg:`) throughout rather than fixed pixel breakpoints.
+- The navigation collapses into a mobile menu below the `md` breakpoint.
+- Images and section paddings scale down on smaller viewports rather than being cropped.
 
-# Validation Strategy
+## AI Usage Transparency
 
-Validation is intentionally layered.
+AI tools (Claude) were used as part of the development process, in line with the assignment's expectations. Being specific here is more valuable to reviewers than a vague "AI helped throughout."
 
-### Client
+| Area | Where AI Helped | What I Changed or Verified Manually |
+|------|------------------|--------------------------------------|
+| Initial component scaffolding | Generated starting boilerplate for sections (Hero, Navbar, Footer) | Rewrote content, adjusted layout to match reference site's actual structure |
+| Tailwind styling | Suggested utility class combinations for spacing/typography | Adjusted breakpoints by hand after testing on real devices/DevTools |
+| Form validation logic | Drafted initial Zod schema / validation rules | Reviewed edge cases, adjusted required fields |
+| API route boilerplate | Generated the basic Next.js route handler shape | Wrote the actual handling/storage logic and error responses myself |
+| README structure | Used AI to help organize and draft this document | Edited scope, tech stack, and approach sections to match what was actually built |
 
-- Immediate feedback
-- Better user experience
-- Reduced unnecessary network requests
+**Honest note:** Fill in this table with what genuinely happened during your build — reviewers are explicitly evaluating "effective use of AI tools," which means showing judgment about *what you kept vs. changed*, not just listing tool names.
 
-### Server
+## What I'd Improve With More Time
 
-- Authoritative validation
-- Request sanitization
-- Security boundary
+- Add automated tests (component tests for sections, an integration test for the lead form submission path)
+- Replace the mock lead-storage with a real database or CRM webhook integration
+- Add basic analytics/event tracking on CTA clicks
+- Improve accessibility (focus states, ARIA labels on the mobile nav toggle, color contrast audit)
+- Add a CI check (lint + build) on pull requests before deployment
 
-### Database
+## Deployment
 
-- Schema integrity
-- Persistent constraints
+Deployed on **Vercel**.
 
-Every payload must successfully pass all validation layers before being persisted.
-
----
-
-# Deployment
-
-Catalyst B2B is deployment-ready for platforms supporting Next.js, including **Vercel**.
+```bash
+npm run build   # verify a clean production build locally before pushing
+```
 
 Deployment checklist:
+- [ ] Environment variables configured in Vercel dashboard (if any)
+- [ ] Production build passes locally
+- [ ] Lead form tested against the deployed API route, not just localhost
+- [ ] Mobile nav and responsive breakpoints checked on an actual phone-width viewport
 
-- Configure environment variables.
-- Verify MongoDB connectivity.
-- Run a production build locally.
-- Deploy.
-- Execute health checks.
-- Verify authentication flows.
-- Verify lead submission workflows.
+## License
 
----
-
-# Testing
-
-Recommended testing strategy:
-
-### Unit Tests
-
-- Validation schemas
-- Utility functions
-- Custom hooks
-
-### Integration Tests
-
-- API routes
-- Database integration
-- Authentication
-
-### End-to-End Tests
-
-Using Playwright:
-
-- Landing pages
-- Lead capture
-- Contact forms
-- Authentication
-- Blog routing
-
----
-
-# Security
-
-Production recommendations:
-
-- Never expose secrets.
-- Validate all user input.
-- Use secure cookies.
-- Store credentials in environment variables.
-- Protect sensitive API routes.
-- Add rate limiting.
-- Monitor abuse attempts.
-- Rotate secrets periodically.
-
----
-
-# AI Usage Transparency
-
-AI was used as an engineering productivity tool—not as a replacement for engineering judgment.
-
-| Area | AI Assistance | Manual Engineering |
-|------|---------------|-------------------|
-| Boilerplate generation | Initial scaffolding | Architecture & implementation |
-| Validation schemas | Initial drafts | Final schema design |
-| API structure | Route scaffolding | Business logic & security |
-| UI scaffolding | Layout assistance | Responsive implementation |
-| State wiring | Initial hook generation | Behavior refinement |
-| Database utilities | Initial patterns | Production hardening |
-
-Final architecture, engineering decisions, validation, testing, and production readiness remained under manual ownership.
-
----
-
-# Scalability Roadmap
-
-Future enterprise enhancements include:
-
-- API rate limiting middleware
-- Redis caching
-- Feature flags
-- Queue-based background jobs
-- CRM integrations
-- Email automation
-- Webhook infrastructure
-- Role-based dashboards
-- GitHub Actions CI/CD
-- Playwright automation
-- Observability and metrics
-- Distributed logging
-- OpenTelemetry support
-
----
-
-# Engineering Principles
-
-Catalyst B2B is built around a few enduring engineering principles:
-
-- Composition over duplication
-- Separation of concerns
-- Validate early, persist late
-- Small reusable components
-- Explicit server boundaries
-- Type-safe interfaces
-- Predictable request flow
-- Production-first mindset
-- Maintainability over complexity
-
----
-
-# Contributing
-
-When contributing:
-
-- Keep pull requests focused.
-- Preserve architectural boundaries.
-- Write maintainable code.
-- Update documentation alongside implementation.
-- Add tests for behavioral changes.
-- Avoid introducing business logic into UI components.
-
----
-
-# Maintenance
-
-This repository is intended to evolve as a production application.
-
-Whenever request contracts, infrastructure, persistence, or deployment behavior changes:
-
-- Update documentation
-- Update validation schemas
-- Update environment definitions
-- Update tests
-- Review deployment configuration
-
-Keeping documentation synchronized with implementation ensures the project remains understandable, deployable, and maintainable over time.
-
----
-
-# License
-
-This project is licensed under the **MIT License**.
-
----
-
-<p align="center">
-Built with ❤️ using Next.js, TypeScript, Tailwind CSS, MongoDB, and modern full-stack engineering practices.
-</p>
+MIT — built as a learning/assignment project referencing the public Accredian Enterprise site for structural inspiration only; no original assets or copy were copied.
