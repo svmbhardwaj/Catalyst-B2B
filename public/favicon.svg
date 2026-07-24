@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Background -->
+  <rect x="0" y="0" width="32" height="32" rx="6" fill="#1c1a17"/>
+  <!-- Stylized "C" -->
+  <path d="M24 9C24 9 20 7 16 7C11 7 8 10 8 15C8 20 11 23 16 23C18 23 20 22 22 21" stroke="#f5f0ea" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Accent -->
+  <path d="M16 26L20 17" stroke="#7d8fb5" stroke-width="2" stroke-linecap="round"/>
+</svg>
